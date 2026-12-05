@@ -1,0 +1,14 @@
+---
+description: 每次改完代码必须重新 build 扩展
+alwaysApply: true
+---
+
+# 改完即 build
+
+对本仓库（WXT / Chrome MV3）任何会影响扩展产物的修改完成后：
+
+1. 立刻执行 `npm run build`
+2. 确认成功后再结束本轮回复
+3. 提醒用户重载 `.output/chrome-mv3`（若本次有产物变化）
+
+不要只改源码就收工。

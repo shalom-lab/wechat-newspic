@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>微信贴图助手</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">微信贴图助手</div>
+        <nav class="tabs" id="navTabs">
+          <button type="button" class="tab active" data-view="home">主页</button>
+          <button type="button" class="tab" data-view="settings">配置</button>
+        </nav>
+      </header>
+
+      <div id="viewHome">
+        <section class="card" data-card="preset">
+          <div class="card-head">
+            <button type="button" class="card-toggle" aria-expanded="true" aria-controls="body-preset">
+              <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h2>预设</h2>
+            </button>
+          </div>
+          <div class="card-body" id="body-preset">
+            <label class="field">
+              <span>当前</span>
+              <select id="activePreset"></select>
+            </label>
+            <div class="pill">path：<strong id="pathView">—</strong></div>
+            <div class="pill" style="margin-top:4px">Token：<strong id="tokenState">—</strong></div>
+          </div>
+        </section>
+
+        <section class="card" data-card="preset-fields">
+          <div class="card-head">
+            <button type="button" class="card-toggle" aria-expanded="true" aria-controls="body-preset-fields">
+              <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h2>本预设</h2>
+            </button>
+          </div>
+          <div class="card-body" id="body-preset-fields">
+            <label class="field">
+              <span>公众号</span>
+              <input id="accountName" type="text" placeholder="万年黄历" />
+            </label>
+            <label class="field">
+              <span>合集</span>
+              <input id="album" type="text" placeholder="文化拾遗" />
+            </label>
+            <label class="field">
+              <span>结尾语</span>
+              <textarea id="footer" placeholder="文末固定语"></textarea>
+            </label>
+            <label class="field">
+              <span>创作来源</span>
+              <select id="presetClaim"></select>
+            </label>
+            <button type="button" class="btn btn-block" id="savePresetFields">保存</button>
+            <div class="status" id="presetStatus"></div>
+          </div>
+        </section>
+
+        <section class="card" data-card="articles">
+          <div class="card-head">
+            <button type="button" class="card-toggle" aria-expanded="true" aria-controls="body-articles">
+              <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h2>文章</h2>
+            </button>
+            <div class="card-actions">
+              <button type="button" class="icon-btn" id="filterBtn" title="筛选" aria-label="筛选">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 6h16M7 12h10M10 18h4" />
+                </svg>
+              </button>
+              <button type="button" class="icon-btn" id="refreshBtn" title="刷新" aria-label="刷新">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 12a9 9 0 1 1-2.6-6.4" />
+                  <path d="M21 3v6h-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="card-body" id="body-articles">
+            <div id="filterPanel" class="filter-panel hidden">
+              <div class="filter-row">
+                <span id="dateMinLabel">—</span>
+                <span class="muted">日期</span>
+                <span id="dateMaxLabel">—</span>
+              </div>
+              <div class="range-wrap">
+                <input id="dateFrom" type="range" min="0" max="0" value="0" />
+                <input id="dateTo" type="range" min="0" max="0" value="0" />
+              </div>
+              <div class="filter-row">
+                <span id="dateFromVal">全部</span>
+                <button type="button" class="btn shrink" id="resetFilter">重置</button>
+                <span id="dateToVal">全部</span>
+              </div>
+            </div>
+
+            <div class="list-meta">
+              <span id="listMeta">缓存未加载</span>
+              <button type="button" class="linkish" id="selectAllBtn">全选</button>
+            </div>
+            <ul class="article-list" id="articleList"></ul>
+            <div id="tocBox" class="toc-box hidden">
+              <button type="button" class="toc-toggle" id="tocToggle" aria-expanded="true" aria-controls="tocBody">
+                <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="toc-label">仓库 toc</span>
+                <span id="tocMeta" class="toc-meta muted"></span>
+              </button>
+              <div class="toc-body" id="tocBody">
+                <ul id="tocList" class="toc-list"></ul>
+              </div>
+            </div>
+            <div class="status" id="articleStatus"></div>
+          </div>
+        </section>
+
+        <section class="card" data-card="run">
+          <div class="card-head">
+            <button type="button" class="card-toggle" aria-expanded="true" aria-controls="body-run">
+              <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h2>执行</h2>
+            </button>
+          </div>
+          <div class="card-body" id="body-run">
+            <label class="field">
+              <span>创作来源</span>
+              <select id="claimSource"></select>
+            </label>
+            <div class="hint" style="margin-bottom:6px">模式</div>
+            <div class="mode-grid" id="modeGrid"></div>
+            <div id="scheduleWrap" class="schedule-box hidden">
+              <div class="hint">今天起连续 7 天可排。多篇按勾选顺序、同一时分连排；再加 0～上限随机分钟。</div>
+              <div class="field">
+                <span>起始日</span>
+                <div class="picker-combo">
+                  <input id="scheduleDate" type="text" inputmode="numeric" placeholder="2026-11-14" maxlength="10" autocomplete="off" />
+                  <button type="button" class="icon-btn" id="calToggle" title="打开日历" aria-label="打开日历">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="5" width="18" height="16" rx="2" />
+                      <path d="M3 10h18M8 3v4M16 3v4" />
+                    </svg>
+                  </button>
+                </div>
+                <div id="scheduleCal" class="cal hidden"></div>
+                <div class="cal-legend">今＝今天 · ✓＝窗口可排 · 实心＝起始 · 浅底＝本次连排</div>
+                <div id="scheduleCapHint" class="hint schedule-cap-hint"></div>
+              </div>
+              <div class="field">
+                <span>时分（24小时）</span>
+                <div class="time-row">
+                  <input id="scheduleTime" type="text" inputmode="numeric" placeholder="08:00" maxlength="5" autocomplete="off" />
+                  <select id="scheduleHour" aria-label="时"></select>
+                  <span class="time-colon">:</span>
+                  <select id="scheduleMinute" aria-label="分"></select>
+                </div>
+              </div>
+              <label class="field">
+                <span>随机分钟上限</span>
+                <input id="scheduleJitter" type="number" min="0" max="59" step="1" value="15" />
+              </label>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="runBtn">执行所选</button>
+          </div>
+        </section>
+
+        <!-- 常驻在 Log 上方（不默认 hidden）；点顶部可折叠，和其他卡片一样 -->
+        <section class="card qr-card" data-card="qr" id="qrCard">
+          <div class="card-head">
+            <button type="button" class="card-toggle" aria-expanded="true" aria-controls="body-qr">
+              <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h2>扫码确认</h2>
+            </button>
+            <button type="button" class="btn shrink" id="qrDismiss">清空</button>
+          </div>
+          <div class="card-body" id="body-qr">
+            <div id="qrEmpty" class="qr-missing">立即/定时发表出码后会集中显示在这里；多篇可一起扫</div>
+            <div id="qrList" class="qr-list"></div>
+            <p class="hint qr-hint" id="qrHint">多篇定时/立即发表会先逐篇提交并收码，再在这里一起扫；扫完点「全部已扫码」。</p>
+            <button type="button" class="btn btn-primary btn-block hidden" id="qrContinue">全部已扫码，继续</button>
+          </div>
+        </section>
+
+        <section class="card" data-card="log">
+          <div class="card-head">
+            <button type="button" class="card-toggle" aria-expanded="true" aria-controls="body-log">
+              <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h2>Log</h2>
+            </button>
+            <button type="button" class="btn shrink" id="clearLog">Clear</button>
+          </div>
+          <div class="card-body" id="body-log">
+            <pre class="log-box" id="logBox"></pre>
+          </div>
+        </section>
+      </div>
+
+      <div id="viewSettings" class="hidden">
+        <section class="card">
+          <h2>预设列表</h2>
+          <p class="hint">每套：Token + owner/repo + path</p>
+          <ul class="repo-list" id="presetList"></ul>
+          <div class="status" id="listStatus"></div>
+        </section>
+
+        <section class="card">
+          <h2 id="formTitle">新建预设</h2>
+          <input type="hidden" id="editId" value="" />
+          <label class="field">
+            <span>公众号</span>
+            <input id="sAccountName" type="text" placeholder="万年黄历" />
+          </label>
+          <label class="field">
+            <span>Token</span>
+            <input id="sToken" type="password" autocomplete="off" placeholder="ghp_…" />
+          </label>
+          <label class="field">
+            <span class="field-label-row">
+              <span>仓库</span>
+              <a
+                id="sRepoGh"
+                class="repo-gh-link hidden"
+                href="#"
+                target="_blank"
+                rel="noreferrer"
+                title="打开 GitHub 仓库"
+                aria-label="打开 GitHub 仓库"
+              >
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+                  />
+                </svg>
+              </a>
+            </span>
+            <input id="sRepo" type="text" placeholder="owner/repo" />
+          </label>
+          <label class="field">
+            <span>path</span>
+            <input id="sPath" type="text" placeholder="data/all_articles.json" />
+          </label>
+          <label class="field">
+            <span>合集</span>
+            <input id="sAlbum" type="text" placeholder="文化拾遗" />
+          </label>
+          <label class="field">
+            <span>结尾语</span>
+            <textarea id="sFooter" placeholder="文末固定语"></textarea>
+          </label>
+          <label class="field">
+            <span>创作来源</span>
+            <select id="sClaimSource"></select>
+          </label>
+          <div class="row">
+            <button type="button" class="btn btn-primary" id="savePreset">保存</button>
+            <button type="button" class="btn shrink" id="resetForm">清空</button>
+          </div>
+          <div class="status" id="formStatus"></div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
